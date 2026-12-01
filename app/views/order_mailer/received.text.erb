@@ -1,0 +1,9 @@
+Danke für deine Bestellung!
+
+<% @order.items.each do |item| -%>
+<%= item.quantity %> × <%= item.product.name %> · <%= number_to_currency item.subtotal %>
+<% end -%>
+
+Summe: <%= number_to_currency @order.total %>. Der Betrag wird mit deinem Gehalt verrechnet.
+
+<%= order_url(@order) %>

@@ -1,0 +1,22 @@
+<% content_for :title, "Verwaltung · KI-Aktivität" %>
+
+<%= render "admin/sections" %>
+<h1>KI-Aktivität</h1>
+
+<p class="muted">Jedes Tool, das ein KI-Agent im Shop aufgerufen hat: wer, was, wann und wie lange. Deinen eigenen Agenten verbindest du mit dem <%= link_to "Schlüssel für KI-Agenten", ai_access_path %>.</p>
+
+<table class="results activity">
+  <thead><tr><th>Zeit</th><th>Wer</th><th>Tool</th><th>Dauer</th></tr></thead>
+  <tbody>
+    <% @calls.each do |call| %>
+      <tr>
+        <td><%= l call.created_at, format: :short %></td>
+        <td><%= call.user.name %></td>
+        <td><code><%= call.tool %></code><%= tag.small call.arguments.to_json if call.arguments.any? %></td>
+        <td><%= call.milliseconds %> ms</td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= tag.p "Noch hat kein Agent etwas aufgerufen.", class: "muted" if @calls.none? %>

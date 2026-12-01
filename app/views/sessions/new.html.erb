@@ -1,0 +1,22 @@
+<div class="narrow">
+  <h1>Anmelden</h1>
+
+  <%# In the demo nobody has a password: one tap signs in under a made-up name. %>
+  <% if Rails.configuration.x.demo_logins %>
+    <section class="demo-logins">
+      <h2>Ohne Konto ausprobieren</h2>
+      <p>Ein Tipp genügt, du brauchst keine E-Mail-Adresse. Als Mitarbeiter bekommst du jedes Mal ein neues Konto mit einem ausgedachten Namen.</p>
+      <%= button_to "Als zufälliger Mitarbeiter anmelden", demo_login_path, class: "primary" %>
+      <%= button_to demo_login_path(role: "admin"), class: "admin-login" do %><%= icon "admin" %> Als Administrator anmelden<% end %>
+      <%= render "layouts/links" %>
+    </section>
+  <% else %>
+    <%= form_with url: session_path, class: "stacked" do |form| %>
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Deine E-Mail-Adresse", value: params[:email_address] %>
+      <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Passwort", maxlength: 72 %>
+      <%= form.submit "Anmelden", class: "primary" %>
+    <% end %>
+
+    <p><%= link_to "Passwort vergessen?", new_password_path %></p>
+  <% end %>
+</div>

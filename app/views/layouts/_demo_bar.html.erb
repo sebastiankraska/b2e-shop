@@ -1,0 +1,10 @@
+<%# Only for demo logins: who you are, and one tap to be the other role. %>
+<aside class="demo-bar">
+  <p>Demo · Du bist <strong><%= Current.user.name %></strong></p>
+  <% if admin? %>
+    <%= button_to "Als zufälliger Mitarbeiter anmelden", demo_login_path, class: "switch" %>
+  <% else %>
+    <%= button_to "Als Administrator anmelden", demo_login_path(role: "admin"), class: "switch" %>
+  <% end %>
+  <%= render "layouts/links" %>
+</aside>

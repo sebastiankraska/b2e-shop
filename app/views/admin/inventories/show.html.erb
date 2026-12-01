@@ -1,0 +1,29 @@
+<% content_for :title, "Verwaltung · Bestand" %>
+
+<%= render "admin/sections" %>
+<h1>Bestand</h1>
+
+<p class="muted">
+  <%= pluralize @products.count(&:low_stock?), "Gerät hat", plural: "Geräte haben" %> höchstens <%= Product::LOW_STOCK %> Stück auf Lager.
+  Die knappsten stehen oben.
+</p>
+
+<ul class="stock-list">
+  <% @products.each do |product| %>
+    <li>
+      <span class="thumb"><%= product_image product %></span>
+      <div>
+        <%= link_to product.name, product %>
+        <p class="muted"><%= Product.human_attribute_name("category.#{product.category}") %> · <%= link_to "Bearbeiten", edit_product_path(product) %></p>
+      </div>
+      <p class="count">
+        <strong><%= product.inventory_count %></strong>
+        <% if product.inventory_count.zero? %>
+          <span class="badge sold-out">Ausverkauft</span>
+        <% elsif product.low_stock? %>
+          <span class="badge low">Knapp</span>
+        <% end %>
+      </p>
+    </li>
+  <% end %>
+</ul>

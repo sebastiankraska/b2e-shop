@@ -1,0 +1,24 @@
+<%# What was ordered and how far it got: the same for the employee and the Verwaltung. %>
+<% if order.cancelled? %>
+  <p class="toast cancelled">Diese Bestellung wurde storniert.</p>
+<% else %>
+  <ol class="progress">
+    <li class="done"><%= icon "check-badge" %> Eingegangen</li>
+    <li class="<%= "done" if order.shipped? %>"><%= icon "truck" %> Versendet</li>
+  </ol>
+<% end %>
+
+<ul class="lines receipt">
+  <% order.items.each do |item| %>
+    <li>
+      <%= link_to item.product, class: "thumb" do %><%= product_image item.product %><% end %>
+      <div>
+        <%= link_to item.product.name, item.product %>
+        <p class="muted"><%= item.quantity %> × <%= number_to_currency item.price %></p>
+      </div>
+      <strong><%= number_to_currency item.subtotal %></strong>
+    </li>
+  <% end %>
+</ul>
+
+<p class="total">Summe <strong><%= number_to_currency order.total %></strong></p>

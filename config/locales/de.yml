@@ -1,0 +1,94 @@
+de:
+  activerecord:
+    models:
+      product: Produkt
+      order: Bestellung
+    attributes:
+      product:
+        name: Name
+        category: Kategorie
+        price: Mitarbeiterpreis in Euro
+        list_price: UVP in Euro
+        description: Beschreibung
+        images: Bilder
+        inventory_count: Bestand
+      order:
+        items: Warenkorb
+      load_test:
+        browse_per_second: Seitenaufrufe pro Sekunde
+        orders_per_second: Bestellungen pro Sekunde
+        seconds: Dauer in Sekunden
+      product/category:
+        smartphone: Smartphone
+        tablet: Tablet
+      order_test_run/state:
+        passed: Grün
+        slow: Langsam
+        failed: Rot
+      product_import/change/state:
+        standing: gilt
+        undone: zurückgesetzt
+        changed_since: seitdem anders
+      product_import/status:
+        running: Läuft
+        finished: Fertig
+        stopped: Gestoppt
+      order/status:
+        received: Eingegangen
+        shipped: Versendet
+        cancelled: Storniert
+    errors:
+      messages:
+        restrict_dependent_destroy:
+          has_many: "Es gibt schon Bestellungen dazu, deshalb lässt es sich nicht löschen"
+      models:
+        product:
+          attributes:
+            list_price:
+              greater_than_or_equal_to: darf nicht unter dem Mitarbeiterpreis liegen
+        order:
+          attributes:
+            items:
+              blank: ist leer
+
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: muss ausgefüllt werden
+      greater_than: muss größer als %{count} sein
+      greater_than_or_equal_to: muss mindestens %{count} sein
+      inclusion: ist kein gültiger Wert
+      invalid: ist nicht gültig
+      not_a_number: ist keine Zahl
+      required: muss vorhanden sein
+      taken: ist schon vergeben
+
+  helpers:
+    submit:
+      create: "%{model} anlegen"
+      update: "%{model} speichern"
+      submit: "%{model} speichern"
+
+  number:
+    format:
+      separator: ","
+      delimiter: "."
+    currency:
+      format:
+        format: "%n %u"
+        unit: "€"
+        separator: ","
+        delimiter: "."
+        precision: 2
+
+  support:
+    array:
+      words_connector: ", "
+      two_words_connector: " und "
+      last_word_connector: " und "
+
+  time:
+    formats:
+      short: "%d.%m.%Y, %H:%M Uhr"
+      clock: "%H:%M"
+      day_and_clock: "%d.%m. %H:%M"

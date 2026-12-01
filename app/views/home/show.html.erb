@@ -1,0 +1,57 @@
+<section class="hero">
+  <h1>Mitarbeiter-Shop</h1>
+  <p>Smartphones und Tablets zum Mitarbeiterpreis bei Nordfunk.</p>
+
+  <div class="tiles">
+    <%= link_to products_path(category: "smartphone"), class: "tile" do %>
+      <%= image_tag "smartphone.svg", alt: "" %>
+      <span>Smartphones</span>
+    <% end %>
+    <%= link_to products_path(category: "tablet"), class: "tile" do %>
+      <%= image_tag "tablet.svg", alt: "" %>
+      <span>Tablets</span>
+    <% end %>
+  </div>
+</section>
+
+<section>
+  <h2>Hier sparst du am meisten</h2>
+  <div class="grid"><%= render @products %></div>
+  <p><%= link_to "Alle Geräte ansehen →", products_path %></p>
+</section>
+
+<section class="about">
+  <%= image_tag "team.svg", alt: "" %>
+  <div>
+    <p class="eyebrow">Über den Shop</p>
+    <h2>Was ist der Mitarbeiter-Shop?</h2>
+    <p>Hier kaufen Mitarbeiter der Nordfunk AG <strong>Smartphones und Tablets zum Mitarbeiterpreis</strong>. Der Betrag wird mit dem Gehalt verrechnet.</p>
+  </div>
+</section>
+
+<section>
+  <h2>So funktioniert der Mitarbeiter-Shop</h2>
+  <ol class="steps">
+    <li><strong>Gerät wählen</strong> zum Mitarbeiterpreis</li>
+    <li><strong>In den Warenkorb</strong> so viele, wie du brauchst</li>
+    <li><strong>Bestellen</strong> mit Bestätigung per Mail</li>
+    <li><strong>Lieferung</strong> den Status siehst du unter „Bestellungen“</li>
+  </ol>
+</section>
+
+<section class="faq">
+  <h2>Häufige Fragen</h2>
+
+  <details>
+    <summary>Wer darf im Mitarbeiter-Shop bestellen?</summary>
+    <p>Alle Mitarbeiter mit Zugang. Ansehen kann den Shop jeder.</p>
+  </details>
+  <details>
+    <summary>Wie bezahle ich?</summary>
+    <p>Gar nicht im Shop. Der Betrag wird mit deinem Gehalt verrechnet.</p>
+  </details>
+  <details>
+    <summary>Was ist, wenn ein Gerät ausverkauft ist?</summary>
+    <p>Trag auf der Seite des Geräts deine E-Mail-Adresse ein. Wir schreiben dir, sobald es wieder da ist.</p>
+  </details>
+</section>

@@ -1,0 +1,6 @@
+Gute Nachricht!
+
+<%= @product.name %> ist wieder auf Lager.
+<%= product_url(@product) %>
+
+Keine Mails mehr dazu: <%= unsubscribe_url(token: params[:subscriber].generate_token_for(:unsubscribe)) %>

@@ -1,0 +1,5 @@
+<h1>Gute Nachricht!</h1>
+
+<p><%= link_to @product.name, product_url(@product) %> ist wieder auf Lager.</p>
+
+<%= link_to "Keine Mails mehr dazu", unsubscribe_url(token: params[:subscriber].generate_token_for(:unsubscribe)) %>

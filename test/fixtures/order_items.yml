@@ -1,0 +1,5 @@
+tshirt:
+  order: first
+  product: tshirt
+  quantity: 2
+  price: 15

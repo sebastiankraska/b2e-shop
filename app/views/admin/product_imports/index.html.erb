@@ -1,0 +1,49 @@
+<% content_for :title, "Verwaltung · Importe" %>
+
+<%= render "admin/sections" %>
+<h1>Importe</h1>
+
+<p class="muted">
+  Jede Nacht schickt der Lieferant Preise und Bestand. Während ein Import schreibt, warten Warenkorb und Bestellungen.
+  Dein KI-Agent sieht das mit <code>list_imports</code> und <code>import_changes</code>,
+  stoppt mit <code>stop_import</code> und setzt mit <code>undo_import</code> zurück, was ein Import geändert hat.
+</p>
+
+<% @imports.each do |import| %>
+  <article class="test-run">
+    <header>
+      <h2>Import <%= import.id %> <span class="badge <%= import.status %>"><%= ProductImport.human_attribute_name("status.#{import.status}") %></span></h2>
+      <p class="muted"><%= l import.created_at, format: :short %> · <%= import.duration %></p>
+    </header>
+
+    <p><%= import.summary %></p>
+    <%= button_to "Stoppen", admin_product_import_stop_path(import), class: "stop", form: { data: { turbo_confirm: "Import #{import.id} stoppen?" } } if import.running? %>
+
+    <% if import.product_changes.any? %>
+      <h3><%= import.changes_summary %></h3>
+      <table class="results changes">
+        <thead><tr><th>Gerät</th><th>Feld</th><th>Vorher</th><th>Vom Import</th><th>Jetzt</th><th>Stand</th></tr></thead>
+        <tbody>
+          <% import.product_changes.each do |change| %>
+            <tr>
+              <th><%= change.product.name %></th><td><%= ProductImport::FIELDS[change.field] %></td>
+              <% [ change.before, change.after, change.now ].each do |value| %><td><%= ProductImport.show change.field, value %></td><% end %>
+              <td><%= change.state_name %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+      <%= button_to "Änderungen zurücksetzen", admin_product_import_undo_path(import), form: { data: { turbo_confirm: "Was Import #{import.id} geändert hat und noch gilt, zurücksetzen?" } } if !import.running? && import.product_changes.any?(&:standing?) %>
+    <% end %>
+
+    <% if import.rejections.any? %>
+      <ol class="test-steps">
+        <% import.rejections.each do |rejection| %>
+          <li class="failed"><span>Zeile <%= rejection["line"] %>: <%= rejection["reason"] %></span></li>
+        <% end %>
+      </ol>
+    <% end %>
+  </article>
+<% end %>
+
+<%= tag.p "Noch kein Import.", class: "muted" if @imports.none? %>

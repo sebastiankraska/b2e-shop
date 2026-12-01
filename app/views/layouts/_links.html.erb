@@ -1,0 +1,5 @@
+<% if Rails.configuration.x.links.any? %>
+  <nav class="links" aria-label="Mehr zum Projekt">
+    <% Rails.configuration.x.links.each do |name, url| %><%= link_to name, url %><% end %>
+  </nav>
+<% end %>

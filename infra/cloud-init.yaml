@@ -1,0 +1,48 @@
+#cloud-config
+# First boot installs Docker, the pinned Compose plugin, 2 GiB of swap and a
+# daily security-upgrade timer. sshd stays enabled for Session Manager.
+package_update: true
+packages:
+  - docker
+
+write_files:
+  - path: /etc/systemd/system/security-upgrades.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Apply Amazon Linux security upgrades
+      After=network-online.target
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/bin/dnf upgrade --releasever=latest --security -y
+  - path: /etc/systemd/system/security-upgrades.timer
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Daily Amazon Linux security upgrades
+      [Timer]
+      OnCalendar=daily
+      RandomizedDelaySec=1h
+      Persistent=true
+      [Install]
+      WantedBy=timers.target
+
+runcmd:
+  - systemctl daemon-reload
+  - systemctl enable --now sshd
+  - systemctl enable --now amazon-ssm-agent
+  - systemctl enable --now docker
+  - usermod -aG docker ec2-user
+  - install -d -m 0755 /usr/libexec/docker/cli-plugins
+  - curl -fsSL -o /tmp/docker-compose https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64
+  - echo "cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359  /tmp/docker-compose" | sha256sum -c -
+  - install -m 0755 /tmp/docker-compose /usr/libexec/docker/cli-plugins/docker-compose
+  - rm -f /tmp/docker-compose
+  - fallocate -l 2G /swapfile
+  - chmod 600 /swapfile
+  - mkswap /swapfile
+  - swapon /swapfile
+  - grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  - /usr/bin/dnf upgrade --releasever=latest --security -y
+  - systemctl enable security-upgrades.timer
+  - systemctl start security-upgrades.timer

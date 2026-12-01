@@ -1,0 +1,26 @@
+<% content_for :title, "KI-Zugang" %>
+
+<%= render "admin/sections" %>
+<h1>Den Shop aus deinem KI-Agenten betreiben</h1>
+
+<p>
+  Statt dich hier anzumelden, fragst du deinen Agenten: Wie geht es dem Shop? Hängt ein Import? Klappt das Bestellen?
+  Er spricht dafür das Model Context Protocol (MCP) mit dem Shop. Was er sieht, steht auch hier in der Verwaltung.
+</p>
+
+<h2>Verbinden</h2>
+<pre><code>claude mcp add --transport http nordfunk <%= mcp_url %> --header "Authorization: Bearer <%= Current.user.mcp_token %>"</code></pre>
+
+<p class="muted">
+  Der Schlüssel gehört nur dir. Wer ihn hat, handelt in deinem Namen: storniert Bestellungen, stoppt Importe, startet Lasttests.
+  Jeder Aufruf steht in der <%= link_to "KI-Aktivität", admin_mcp_calls_path %>.
+</p>
+<%= button_to "Neuen Schlüssel erzeugen", ai_access_path, data: { turbo_confirm: "Der alte Schlüssel hört dann auf zu funktionieren." } %>
+
+<h2>Was dein Agent kann</h2>
+<dl class="tool-list">
+  <% ShopServer::TOOLS.each do |tool| %>
+    <dt><code><%= tool.tool_name %></code></dt>
+    <dd><%= tool.description %></dd>
+  <% end %>
+</dl>

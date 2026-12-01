@@ -1,0 +1,8 @@
+<%# locals: (product:, badge: true) %>
+<p class="price">
+  <strong><%= number_to_currency product.price %></strong>
+  <% if product.list_price %>
+    <s><%= "UVP " if badge %><%= number_to_currency product.list_price %></s>
+    <%= tag.span "−#{number_to_currency product.savings}", class: "badge saving" if badge %>
+  <% end %>
+</p>

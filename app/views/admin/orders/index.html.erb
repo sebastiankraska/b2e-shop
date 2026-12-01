@@ -1,0 +1,40 @@
+<% content_for :title, "Verwaltung · Bestellungen" %>
+
+<%= render "admin/sections" %>
+<h1>Bestellungen</h1>
+
+<%# Two filters, each a row of tabs: real or test orders, then the status. %>
+<nav class="tabs" aria-label="Echt oder Test">
+  <% { "real" => "Nur echte", "test" => "Nur Test", "all" => "Alle" }.each do |kind, name| %>
+    <%= link_to "#{name} (#{@kind_counts[kind]})", admin_orders_path(kind:, status: @status), aria: { current: @kind == kind } %>
+  <% end %>
+</nav>
+<%= tag.p "Aus Bestelltests, Lasttests und vom Administrator. Sie zählen nicht zu den echten.", class: "muted" if @kind == "test" %>
+
+<nav class="tabs" aria-label="Status">
+  <%= link_to "Alle (#{@counts.values.sum})", admin_orders_path(kind: @kind), aria: { current: @status.nil? } %>
+  <% Order.statuses.each_key do |status| %>
+    <%= link_to "#{status_name status} (#{@counts.fetch(status, 0)})", admin_orders_path(kind: @kind, status:), aria: { current: @status == status } %>
+  <% end %>
+</nav>
+
+<% @orders.each do |order| %>
+  <article class="order-card">
+    <%= render "orders/thumbs", order: order %>
+    <div>
+      <h2><%= link_to "Bestellung #{order.id}", admin_order_path(order) %> <%= tag.span "Test", class: "badge test" if order.test? %></h2>
+      <p><%= order.items.map { "#{_1.quantity} × #{_1.product.name}" }.to_sentence %></p>
+      <p class="muted"><%= order.user.name %> · <%= l order.created_at, format: :short %></p>
+    </div>
+    <div class="end">
+      <strong><%= number_to_currency order.total %></strong>
+      <%= render "orders/status", order: order %>
+    </div>
+
+    <%= render "admin/orders/actions", order: %>
+  </article>
+<% end %>
+
+<% if @orders.none? %>
+  <p class="empty muted">Keine Bestellungen mit diesem Status.</p>
+<% end %>

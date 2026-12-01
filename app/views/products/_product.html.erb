@@ -1,0 +1,8 @@
+<%= link_to product, class: "card" do %>
+  <div class="art" style="view-transition-name: product-<%= product.id %>">
+    <%= product_image product %>
+    <%= render "products/stock", product: product %>
+  </div>
+  <h3><%= product.name %></h3>
+  <%= render "products/price", product: product %>
+<% end %>

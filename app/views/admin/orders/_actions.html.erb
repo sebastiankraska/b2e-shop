@@ -1,0 +1,8 @@
+<%# Only a received order moves on; shipped and cancelled are final. %>
+<% if order.cancellable? %>
+  <div class="order-actions">
+    <%= button_to "Versenden", admin_order_path(order), method: :patch, params: { order: { status: "shipped" } }, class: "primary" %>
+    <%= button_to "Stornieren", admin_order_path(order), method: :patch, params: { order: { status: "cancelled" } },
+          form: { data: { turbo_confirm: "Bestellung #{order.id} stornieren? Der Bestand wird zurückgebucht. Das lässt sich nicht rückgängig machen." } } %>
+  </div>
+<% end %>

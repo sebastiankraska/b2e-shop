@@ -1,0 +1,4 @@
+Hier kannst du ein neues Passwort setzen:
+<%= edit_password_url(@user.password_reset_token) %>
+
+Der Link gilt <%= @user.password_reset_token_expires_in.in_minutes.to_i %> Minuten.
