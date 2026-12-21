@@ -1,0 +1,6 @@
+<h1>Passwort vergessen?</h1>
+
+<%= form_with url: passwords_path do |form| %>
+  <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Deine E-Mail-Adresse", value: params[:email_address] %>
+  <%= form.submit "Link schicken" %>
+<% end %>

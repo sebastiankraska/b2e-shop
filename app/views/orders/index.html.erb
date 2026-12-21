@@ -1,0 +1,13 @@
+<% content_for :title, "Bestellungen" %>
+
+<h1>Deine Bestellungen</h1>
+
+<% if @orders.any? %>
+  <%= render @orders %>
+<% else %>
+  <div class="empty">
+    <%= image_tag "versand.svg", alt: "" %>
+    <p>Du hast noch nichts bestellt.</p>
+    <%= link_to "Zu den Geräten", products_path, class: "button" %>
+  </div>
+<% end %>

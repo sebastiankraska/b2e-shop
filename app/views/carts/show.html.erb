@@ -1,0 +1,36 @@
+<% content_for :title, "Warenkorb" %>
+
+<h1>Warenkorb</h1>
+
+<% if @cart_items.any? %>
+  <ul class="lines">
+    <% @cart_items.each do |item| %>
+      <li>
+        <%= link_to item.product, class: "thumb" do %><%= product_image item.product %><% end %>
+        <div>
+          <%= link_to item.product.name, item.product %>
+          <%= render "products/price", product: item.product %>
+        </div>
+        <%= form_with model: item, data: { controller: "auto-submit", action: "change->auto-submit#submit" } do |form| %>
+          <%= form.number_field :quantity, min: 1, aria: { label: "Anzahl" } %>
+        <% end %>
+        <%= button_to item, method: :delete, class: "link", aria: { label: "#{item.product.name} entfernen" } do %><%= icon "close" %><% end %>
+      </li>
+    <% end %>
+  </ul>
+
+  <div class="checkout">
+    <p class="total">Summe <strong><%= number_to_currency @cart_items.sum(&:subtotal) %></strong></p>
+    <p class="muted"><%= admin? ? "Als Administrator bestellst du zum Test. Die Bestellung zählt nicht zu den echten." : "Der Betrag wird mit deinem Gehalt verrechnet." %></p>
+    <div class="checkout-actions">
+      <%= link_to "Weiter shoppen", products_path, class: "button" %>
+      <%= button_to "Jetzt bestellen", checkout_path, class: "primary" %>
+    </div>
+  </div>
+<% else %>
+  <div class="empty">
+    <%= image_tag "versand.svg", alt: "" %>
+    <p>Dein Warenkorb ist leer.</p>
+    <%= link_to "Zu den Geräten", products_path, class: "button" %>
+  </div>
+<% end %>

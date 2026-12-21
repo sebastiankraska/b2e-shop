@@ -1,0 +1,39 @@
+<%# Swipe through the images with CSS scroll snap. A tap opens the whole gallery large, as a popover. %>
+<div class="gallery" data-controller="gallery" data-action="turbo:before-cache@document->gallery#close keydown.left@window->gallery#previous keydown.right@window->gallery#next">
+  <div class="stage" style="view-transition-name: product-<%= product.id %>" data-gallery-target="stage">
+    <% if product.images.attached? %>
+      <% product.images.each_with_index do |image, index| %>
+        <button type="button" id="slide-<%= index %>" popovertarget="gallery-zoom" aria-label="Bild <%= index + 1 %> groß zeigen"
+                data-action="gallery#open" data-gallery-index-param="<%= index %>">
+          <%= image_tag image.variant(:large), alt: "#{product.name}, Bild #{index + 1}" %>
+        </button>
+      <% end %>
+    <% else %>
+      <%= product_image product %>
+    <% end %>
+  </div>
+
+  <% if product.images.many? %>
+    <nav class="thumbs" aria-label="Bilder">
+      <% product.images.each_with_index do |image, index| %>
+        <a href="#slide-<%= index %>" data-action="gallery#show:prevent" data-gallery-index-param="<%= index %>"><%= image_tag image.variant(:card), alt: "Bild #{index + 1}" %></a>
+      <% end %>
+    </nav>
+  <% end %>
+
+  <% if product.images.attached? %>
+    <div popover id="gallery-zoom" class="lightbox" aria-label="<%= product.name %>, alle Bilder" data-gallery-target="zoom">
+      <div class="strip" data-gallery-target="strip">
+        <% product.images.each_with_index do |image, index| %>
+          <%= image_tag image.variant(:large), alt: "#{product.name}, Bild #{index + 1}" %>
+        <% end %>
+      </div>
+
+      <button type="button" class="close" popovertarget="gallery-zoom" popovertargetaction="hide" aria-label="Schließen"><%= icon "close" %></button>
+      <% if product.images.many? %>
+        <button type="button" class="step previous" data-action="gallery#previous" aria-label="Vorheriges Bild"><%= icon "previous" %></button>
+        <button type="button" class="step next" data-action="gallery#next" aria-label="Nächstes Bild"><%= icon "next" %></button>
+      <% end %>
+    </div>
+  <% end %>
+</div>

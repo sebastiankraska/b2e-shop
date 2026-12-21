@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="174" viewBox="0 0 360 174">
+  <defs>
+    <clipPath id="screen"><rect x="4" y="4" width="62" height="126" rx="9"/></clipPath>
+    <linearGradient id="case" x2="1" y2="1"><stop stop-color="#b9c9b8"/><stop offset="1" stop-color="#64877c"/></linearGradient>
+  </defs>
+  <g transform="translate(119 24) rotate(-13 34 66)">
+    <rect width="65" height="128" rx="10" fill="url(#case)" stroke="#4d6c60" stroke-width="2"/>
+    <g fill="#203932" stroke="#c3d6c9" stroke-width="2">
+      <circle cx="13" cy="14" r="7"/><circle cx="13" cy="31" r="7"/>
+    </g>
+  </g>
+  <g transform="translate(170 18) rotate(9 35 67)">
+    <rect x="1" y="2" width="70" height="134" rx="12" fill="#96a99c"/>
+    <rect width="70" height="134" rx="12" fill="#223a31" stroke="#688273" stroke-width="2"/>
+    <g clip-path="url(#screen)">
+      <rect width="70" height="134" fill="#234e43"/>
+      <path d="M-5 75Q19 27 49 63T78 31V139H-5" fill="#588475"/>
+      <path d="M-5 86Q23 50 58 79T80 75V139H-5" fill="#96b8a0"/>
+      <path d="M-5 112Q33 74 75 110V139H-5" fill="#ccdcad"/>
+    </g>
+    <rect x="27" y="7" width="16" height="3" rx="1.5" fill="#152c23"/>
+  </g>
+</svg>

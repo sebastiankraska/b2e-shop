@@ -1,0 +1,34 @@
+<% content_for :title, "Verwaltung · Bestelltests" %>
+
+<%= render "admin/sections" %>
+<h1>Bestelltests</h1>
+
+<p class="muted">
+  Ein Test-Mitarbeiter bestellt wirklich das günstigste Gerät und storniert es gleich wieder. So zeigt sich, ob Bestellen funktioniert.
+  Brauchen alle Schritte zusammen länger als <%= OrderTestRun::SLOW.to_fs(:delimited) %> ms, ist der Test langsam.
+  Dein KI-Agent kann das auch, mit <code>run_order_test</code>.
+</p>
+
+<%= button_to "Bestelltest starten", admin_order_test_runs_path, class: "primary" %>
+
+<% @runs.each do |run| %>
+  <article class="test-run">
+    <h2>
+      Bestelltest <%= run.id %>
+      <%= tag.span run.state_name, class: "badge #{run.state}" %>
+    </h2>
+    <p class="muted">
+      <%= l run.created_at, format: :short %> · <%= run.duration.to_fs(:delimited) %> ms
+      <% if run.order %> · <%= link_to "Testbestellung #{run.order_id}", admin_order_path(run.order_id) %><% end %>
+    </p>
+
+    <ol class="test-steps">
+      <% run.steps.each do |step| %>
+        <li class="<%= step["passed"] ? "passed" : "failed" %>">
+          <span><%= step["name"] %><%= tag.small step["error"] if step["error"] %></span>
+          <span class="muted"><%= step["milliseconds"] %> ms</span>
+        </li>
+      <% end %>
+    </ol>
+  </article>
+<% end %>

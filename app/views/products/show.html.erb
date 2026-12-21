@@ -1,0 +1,31 @@
+<% content_for :title, @product.name %>
+
+<nav class="breadcrumbs" aria-label="Pfad">
+  <%= link_to "Gerätekatalog", products_path %> /
+  <%= link_to @product.tablet? ? "Tablets" : "Smartphones", products_path(category: @product.category) %>
+</nav>
+
+<section class="product">
+  <%= render "gallery", product: @product %>
+
+  <div class="buy">
+    <% cache @product do %>
+      <h1><%= @product.name %></h1>
+      <div class="description"><%= @product.description %></div>
+      <%= render "price", product: @product, badge: false %>
+      <% if @product.list_price %>
+        <p class="you-save"><%= icon "check-badge" %> Du sparst <strong><%= number_to_currency @product.savings %></strong> gegenüber der UVP.</p>
+      <% end %>
+    <% end %>
+
+    <%= render "inventory", product: @product %>
+
+    <% if admin? %>
+      <div class="admin-only">
+        <p class="admin-label">Nur für die Verwaltung</p>
+        <%= link_to "Bearbeiten", edit_product_path(@product) %>
+        <%= button_to "Löschen", @product, method: :delete, class: "link", data: { turbo_confirm: "Wirklich löschen?" } %>
+      </div>
+    <% end %>
+  </div>
+</section>

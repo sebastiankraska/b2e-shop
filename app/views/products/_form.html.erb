@@ -1,0 +1,62 @@
+<%= form_with model: product, class: "product-form" do |form| %>
+  <% if form.object.errors.any? %>
+    <p class="toast alert"><%= form.object.errors.full_messages.to_sentence %></p>
+  <% end %>
+
+  <section class="panel">
+    <h2>Gerät</h2>
+    <div class="fields">
+      <div class="field">
+        <%= form.label :name %>
+        <%= form.text_field :name, required: true %>
+      </div>
+      <div class="field">
+        <%= form.label :category %>
+        <%= form.select :category, [ [ "Smartphone", "smartphone" ], [ "Tablet", "tablet" ] ] %>
+      </div>
+    </div>
+    <div class="field">
+      <%= form.label :description %>
+      <%= form.rich_textarea :description %>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Preis und Bestand</h2>
+    <div class="fields">
+      <div class="field">
+        <%= form.label :price %>
+        <%= form.number_field :price, value: plain_amount(product.price), step: 0.01, min: 0, required: true %>
+      </div>
+      <div class="field">
+        <%= form.label :list_price %>
+        <%= form.number_field :list_price, value: plain_amount(product.list_price), step: 0.01, min: 0 %>
+      </div>
+      <div class="field">
+        <%= form.label :inventory_count %>
+        <%= form.number_field :inventory_count, min: 0 %>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Bilder</h2>
+    <% if product.images.attached? %>
+      <div class="thumbs-row spread">
+        <% product.images.each do |image| %>
+          <span class="thumb"><%= image_tag image.variant(:card), alt: "" %></span>
+        <% end %>
+      </div>
+    <% end %>
+    <div class="field">
+      <%= form.label :images, product.images.attached? ? "Neue Bilder" : "Bilder" %>
+      <%= form.file_field :images, multiple: true, accept: "image/*", include_hidden: false %>
+      <p class="muted">Neue Bilder ersetzen die bisherigen. Ohne Auswahl bleiben sie, wie sie sind.</p>
+    </div>
+  </section>
+
+  <div class="actions">
+    <%= form.submit class: "primary", disabled: Rails.configuration.x.demo_logins %>
+    <%= link_to "Abbrechen", product.persisted? ? product : products_path %>
+  </div>
+<% end %>

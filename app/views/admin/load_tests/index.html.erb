@@ -1,0 +1,39 @@
+<% content_for :title, "Verwaltung · Lasttests" %>
+<% turbo_refreshes_with method: :morph, scroll: :preserve %>
+<%= turbo_stream_from :load_tests %>
+
+<%= render "admin/sections" %>
+<h1>Lasttests</h1>
+
+<p class="muted">Seitenaufrufe und echte Testbestellungen gegen diesen Shop, ein paar Sekunden lang. Dein KI-Agent wählt die Werte frei, bis zu den Grenzen, mit <code>run_load_test</code>.</p>
+
+<div class="presets">
+  <% LoadTest::PRESETS.each do |name, settings| %>
+    <%= button_to admin_load_tests_path(preset: name), class: "primary preset" do %>
+      <strong><%= name %> starten</strong>
+      <small><%= LoadTest.new(settings).settings %></small>
+    <% end %>
+  <% end %>
+</div>
+
+<% @load_tests.each do |load_test| %>
+  <article class="test-run">
+    <h2>Lasttest <%= load_test.id %> <%= tag.span "Läuft", class: "badge received" if load_test.running? %></h2>
+    <p class="muted"><%= l load_test.created_at, format: :short %> · <%= load_test.settings %></p>
+
+    <% if load_test.running? %>
+      <%# Fills up in CSS over the test's seconds, starting from where it is now. %>
+      <div class="meter" style="--seconds: <%= load_test.seconds %>s; --elapsed: <%= load_test.elapsed %>s"><span></span></div>
+      <p class="muted">Das Ergebnis erscheint hier von selbst.</p>
+    <% else %>
+      <table class="results">
+        <thead><tr><th></th><th>Anzahl</th><th>p50</th><th>p95</th><th>Fehler</th></tr></thead>
+        <tbody>
+          <% load_test.rows.each do |label, *values| %>
+            <tr><th><%= label %></th><% values.each do |value| %><td><%= value %></td><% end %></tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+  </article>
+<% end %>

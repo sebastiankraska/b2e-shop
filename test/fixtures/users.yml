@@ -1,0 +1,19 @@
+<% password_digest = BCrypt::Password.create("password") %>
+
+one:
+  name: Jana Peters
+  email_address: one@example.com
+  password_digest: <%= password_digest %>
+  mcp_token: one-token
+
+two:
+  name: Jonas Weber
+  email_address: two@example.com
+  password_digest: <%= password_digest %>
+
+admin:
+  name: Administrator
+  email_address: admin@example.com
+  password_digest: <%= password_digest %>
+  admin: true
+  mcp_token: admin-token

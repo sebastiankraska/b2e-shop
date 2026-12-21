@@ -1,0 +1,14 @@
+<% content_for :title, "Verwaltung · Bestellung #{@order.id}" %>
+
+<%= render "admin/sections" %>
+<nav class="breadcrumbs" aria-label="Pfad">
+  <%= link_to "Bestellungen", admin_orders_path(kind: @order.test? ? "test" : "real") %> /
+</nav>
+
+<h1>Bestellung <%= @order.id %> <%= tag.span "Test", class: "badge test" if @order.test? %></h1>
+<p class="muted">Von <%= @order.user.name %> (<%= mail_to @order.user.email_address %>) am <%= l @order.created_at, format: :short %></p>
+
+<%= render "orders/details", order: @order %>
+<p class="muted"><%= @order.test? ? "Eine Testbestellung, sie wird nicht verrechnet." : "Wird mit dem Gehalt von #{@order.user.name} verrechnet." %></p>
+
+<%= render "admin/orders/actions", order: @order %>

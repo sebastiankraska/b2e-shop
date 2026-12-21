@@ -1,0 +1,20 @@
+<% content_for :title, "Bestellung #{@order.id}" %>
+
+<nav class="breadcrumbs" aria-label="Pfad">
+  <%= link_to "Deine Bestellungen", orders_path %> /
+</nav>
+
+<h1>Bestellung <%= @order.id %> <%= tag.span "Test", class: "badge test" if @order.test? %></h1>
+<p class="muted">Bestellt am <%= l @order.created_at, format: :short %></p>
+
+<%= render "orders/details", order: @order %>
+<p class="muted"><%= @order.test? ? "Eine Testbestellung, sie wird nicht verrechnet." : "Der Betrag wird mit deinem Gehalt verrechnet." %></p>
+
+
+<% if @order.cancellable? %>
+  <div class="cancel">
+    <p class="muted">Solange die Bestellung nicht versendet ist, kannst du sie stornieren.</p>
+    <%= button_to "Bestellung stornieren", order_cancellation_path(@order),
+          form: { data: { turbo_confirm: "Bestellung #{@order.id} stornieren? Das lässt sich nicht rückgängig machen." } } %>
+  </div>
+<% end %>

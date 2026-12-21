@@ -1,0 +1,8 @@
+<%# The admin area's own navigation, amber like everything only the admin sees. %>
+<nav class="admin-sections" aria-label="Verwaltung">
+  <% { "Health" => admin_health_path, "Importe" => admin_product_imports_path, "Bestand" => admin_inventory_path,
+       "Bestellungen" => admin_orders_path, "Bestelltests" => admin_order_test_runs_path, "Lasttests" => admin_load_tests_path,
+       "KI-Aktivität" => admin_mcp_calls_path }.each do |name, path| %>
+    <%= link_to name, path, aria: { current: current_page?(path) && "page" } %>
+  <% end %>
+</nav>

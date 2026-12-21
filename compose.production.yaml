@@ -1,0 +1,50 @@
+# The shop on its host (infra/). Two processes from one image: the web app, and the
+# jobs (imports, load tests) in their own process, so a load test does not compete
+# with the pages it measures. Both share one volume with the SQLite databases.
+#
+# Port 3000 is published as port 80. Only CloudFront may reach it (infra/network.tf),
+# and the app wants the secret header only our distribution sends (ORIGIN_SECRET).
+name: nordfunk-shop
+
+x-shop: &shop
+  image: nordfunk-shop:live
+  pull_policy: never
+  restart: unless-stopped
+  env_file: .env.app
+  environment: &environment
+    RAILS_ENV: production
+    RAILS_LOG_LEVEL: info
+    DEMO_LOGINS: "true"
+  volumes:
+    - storage:/rails/storage
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  app:
+    <<: *shop
+    environment:
+      <<: *environment
+      SHOP_URL: http://localhost:3000
+    ports:
+      - "80:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/up > /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  jobs:
+    <<: *shop
+    command: ["bin/jobs", "start"]
+    environment:
+      <<: *environment
+      SHOP_URL: http://app:3000
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  storage:

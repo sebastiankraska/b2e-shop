@@ -1,0 +1,5 @@
+<% if product.inventory_count.positive? %>
+  <span class="badge in-stock">Auf Lager</span>
+<% else %>
+  <span class="badge sold-out">Ausverkauft</span>
+<% end %>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <title><%= content_for(:title) || "Nordfunk Mitarbeiter-Shop" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Prototyp eines Mitarbeiter-Shops für Smartphones und Tablets, gebaut mit Ruby on Rails, mit MCP-Server für KI-Agenten. Shop und Firma sind erfunden.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Nordfunk Mitarbeiter-Shop">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="view-transition" content="same-origin">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="<%= class_names(admin: admin?) %>">
+    <%= render "layouts/demo_bar" if Rails.configuration.x.demo_logins %>
+
+    <header class="site-header">
+      <%= link_to root_path, class: "wordmark", aria: { label: "Nordfunk Mitarbeiter-Shop, Startseite" } do %>
+        <span><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="currentColor" d="M1 26 10 5h6L7 26zm10 0L20 5h6l-9 21zm10 0 9-21h5l-9 21z"/></svg>Nordfunk</span>
+        <small>Mitarbeiter-Shop</small>
+      <% end %>
+
+      <nav class="sections" aria-label="Bereiche">
+        <%# First, so it is in view on phones too, where this row scrolls sideways. %>
+        <% if admin? %>
+          <%= link_to admin_orders_path, class: "admin-link" do %><%= icon "admin" %> Verwaltung<% end %>
+        <% end %>
+        <%= link_to "Smartphones", products_path(category: "smartphone") %>
+        <%= link_to "Tablets", products_path(category: "tablet") %>
+        <% if authenticated? %>
+          <%= link_to "Bestellungen", orders_path %>
+        <% end %>
+      </nav>
+
+      <nav class="account" aria-label="Konto">
+        <% if authenticated? %>
+          <%= link_to cart_path, class: "labeled cart-link" do %>
+            <%= icon "cart" %><%= tag.span Current.user.cart_items.sum(:quantity), class: "count" if Current.user.cart_items.any? %>
+            Warenkorb
+          <% end %>
+          <%= button_to session_path, method: :delete, class: "labeled sign-out" do %><%= icon "sign-out" %> Abmelden<% end %>
+        <% else %>
+          <%= link_to "Anmelden", new_session_path, class: "button" %>
+        <% end %>
+      </nav>
+    </header>
+
+    <main>
+      <%= tag.p flash[:notice], class: "toast notice", role: "status" if flash[:notice] %>
+      <%= tag.p flash[:alert], class: "toast alert", role: "alert" if flash[:alert] %>
+
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">
+      <p>Shop und Firma sind erfunden. Alle Daten sind Demo-Daten.</p>
+    </footer>
+  </body>
+</html>

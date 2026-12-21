@@ -1,0 +1,11 @@
+<%= link_to order, class: "order-card" do %>
+  <%= render "orders/thumbs", order: order %>
+  <div>
+    <h2>Bestellung <%= order.id %> <%= tag.span "Test", class: "badge test" if order.test? %></h2>
+    <p class="muted"><%= l order.created_at, format: :short %> · <%= pluralize order.items.sum(&:quantity), "Gerät", plural: "Geräte" %></p>
+  </div>
+  <div class="end">
+    <strong><%= number_to_currency order.total %></strong>
+    <%= render "orders/status", order: order %>
+  </div>
+<% end %>

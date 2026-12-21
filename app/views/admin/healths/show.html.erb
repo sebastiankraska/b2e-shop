@@ -1,0 +1,30 @@
+<% content_for :title, "Verwaltung · Health" %>
+
+<%= render "admin/sections" %>
+<h1>Health</h1>
+
+<p class="health <%= @health.healthy? ? "healthy" : "unhealthy" %>"><%= @health.summary %></p>
+
+<table class="results facts">
+  <tbody>
+    <% @health.rows.each do |label, value| %>
+      <tr><th><%= label %></th><td><%= value %></td></tr>
+    <% end %>
+  </tbody>
+</table>
+
+<h2>Neueste Fehler</h2>
+<% if @errors.any? %>
+  <ol class="error-list">
+    <% @errors.each do |error| %>
+      <li>
+        <p><strong><%= error.kind %></strong> <span class="muted"><%= l error.created_at, format: :short %></span></p>
+        <p><%= error.message %></p>
+      </li>
+    <% end %>
+  </ol>
+<% else %>
+  <p class="muted">Keine Fehler.</p>
+<% end %>
+
+<p class="muted">Dein KI-Agent sieht dasselbe mit <code>shop_health</code> und <code>recent_errors</code>.</p>

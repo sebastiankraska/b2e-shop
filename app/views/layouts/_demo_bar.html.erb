@@ -1,0 +1,15 @@
+<%# Only in the demo: who you are, one tap to be the other role, and the way to the intro page, the KI demo and the code.
+    On a phone the words in .wide drop out, so it all fits in two lines. %>
+<aside class="demo-bar">
+  <% if authenticated? %>
+    <p>Demo · <span class="wide">Du bist </span><strong><%= Current.user.name %></strong></p>
+    <% if admin? %>
+      <%= button_to demo_login_path, class: "switch" do %>Als <span class="wide">zufälliger </span>Mitarbeiter anmelden<% end %>
+    <% else %>
+      <%= button_to demo_login_path(role: "admin"), class: "switch" do %>Als Admin<span class="wide">istrator</span> anmelden<% end %>
+    <% end %>
+  <% else %>
+    <p>Demo · Du bist nicht angemeldet</p>
+  <% end %>
+  <%= render "layouts/links" %>
+</aside>
