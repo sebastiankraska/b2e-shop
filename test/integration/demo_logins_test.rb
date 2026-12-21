@@ -22,11 +22,28 @@ class DemoLoginsTest < ActionDispatch::IntegrationTest
       assert_select ".demo-bar", /Du bist #{User.last.name}/
 
       post demo_login_path(role: "admin")
-      assert_redirected_to admin_orders_url
+      assert_redirected_to admin_health_url
       follow_redirect!
       assert_select ".demo-bar", /Du bist Administrator/
       assert_select ".admin-link", /Verwaltung/
     end
+  end
+
+  test "an employee lands back on the page they signed in from" do
+    with_demo_logins do
+      product = Product.first
+      post demo_login_path, headers: { "Referer" => product_url(product) }
+      assert_redirected_to product_url(product)
+
+      post demo_login_path, headers: { "Referer" => admin_health_url }
+      assert_redirected_to root_path
+    end
+  end
+
+  test "the sign-in page remembers the shop page it came from" do
+    get new_session_path, headers: { "Referer" => cart_url }
+    post session_path, params: { email_address: users(:one).email_address, password: "password" }
+    assert_redirected_to cart_url
   end
 
   test "the demo signs in with one tap, without a password" do

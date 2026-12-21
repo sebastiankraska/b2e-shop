@@ -3,6 +3,7 @@ class SessionsController < ApplicationController
   rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_session_path, alert: "Bitte versuch es gleich noch einmal." }
 
   def new
+    remember_shop_page
   end
 
   def create

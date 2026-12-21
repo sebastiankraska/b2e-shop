@@ -34,8 +34,19 @@ module Authentication
       redirect_to new_session_path
     end
 
+    # A page that asked for the sign-in comes first. Otherwise the administrator starts at the
+    # shop's health, and an employee goes back to the shop page they came from.
     def after_authentication_url
-      session.delete(:return_to_after_authenticating) || (Current.user.admin? ? admin_orders_url : root_url)
+      session.delete(:return_to_after_authenticating) ||
+        (Current.user.admin? ? admin_health_url : session.delete(:shop_page) || root_url)
+    end
+
+    # The start page, the catalog, a product or the cart: any employee may see them, so it is safe to go back.
+    SHOP_PAGE = %r{\A/(products(/\d+)?|cart)?\z}
+
+    def remember_shop_page
+      url = url_from(request.referer)
+      session[:shop_page] = url if url && URI(url).path.match?(SHOP_PAGE)
     end
 
     def start_new_session_for(user)

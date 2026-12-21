@@ -18,7 +18,7 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
   test "the administrator lands right in the orders" do
     post session_path, params: { email_address: users(:admin).email_address, password: "password" }
 
-    assert_redirected_to admin_orders_url
+    assert_redirected_to admin_health_url
   end
 
   test "create with invalid credentials" do
