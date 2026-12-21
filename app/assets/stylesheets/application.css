@@ -268,10 +268,12 @@ trix-editor { min-height: 8rem; padding: .75rem; border: 1px solid var(--line); 
 .lightbox .next { right: .75rem; }
 .gallery[data-ready] .lightbox .step { display: inline-flex; }
 /* On a phone the pictures, which are wide with room around the device, are cut to the device
-   so it fills the width. The arrows move to the bottom, off the picture. */
+   so it fills the width. A tablet lies across its picture, so it keeps the whole picture.
+   The arrows move to the bottom, off the picture. */
 @media (max-width: 40rem) {
   .lightbox { width: calc(100% - 1.5rem); height: calc(100dvh - 3rem); }
   .lightbox .strip img { height: auto; aspect-ratio: 4 / 5; align-self: center; padding: 0; object-fit: cover; }
+  .lightbox.tablet .strip img { aspect-ratio: auto; object-fit: contain; }
   .lightbox .step { top: auto; bottom: .75rem; transform: none; }
 }
 
@@ -420,3 +422,8 @@ button.stop { margin-top: .4rem; color: var(--alert-ink); background: var(--aler
   .demo-bar .links { flex-basis: 100%; justify-content: center; }
   .admin-sections a { font-size: .85rem; padding: .3rem .7rem; }
 }
+
+/* A link to one of the three sites carries that site's icon; a link to the code carries GitHub's. */
+a.to-intro::before,a.to-shop::before,a.to-demo::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.35em;vertical-align:-.15em;border-radius:.24em;background:var(--mark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 35 32'%3E%3Cpath fill='white' d='M1 26 10 5h6L7 26zm10 0L20 5h6l-9 21zm10 0 9-21h5l-9 21z'/%3E%3C/svg%3E") center/70% no-repeat}
+.to-intro{--mark:#b4134f}.to-shop{--mark:#2f6b4f}.to-demo{--mark:#6e40c9}
+a.to-code::before{content:"";display:inline-block;width:.95em;height:.95em;margin-right:.35em;vertical-align:-.12em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z'/%3E%3C/svg%3E") center/contain no-repeat}

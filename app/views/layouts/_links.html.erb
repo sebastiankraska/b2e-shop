@@ -1,5 +1,7 @@
+<%# Each link carries its site's icon, the code GitHub's (.to-* in application.css). %>
+<% marks = { "Worum es geht" => "intro", "KI-Demo" => "demo", "Code" => "code" } %>
 <% if Rails.configuration.x.links.any? %>
   <nav class="links" aria-label="Mehr zum Projekt">
-    <% Rails.configuration.x.links.each do |name, url| %><%= link_to name, url %><% end %>
+    <% Rails.configuration.x.links.each do |name, url| %><%= link_to name, url, class: "to-#{marks[name]}" %><% end %>
   </nav>
 <% end %>

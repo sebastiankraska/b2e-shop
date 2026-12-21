@@ -71,6 +71,8 @@ class DemoLoginsTest < ActionDispatch::IntegrationTest
       assert_select ".demo-bar", text: /nicht angemeldet/
       assert_select "nav.links a", 2
       assert_select "nav.links a[href='https://intro.test']", "Worum es geht"
+      assert_select "nav.links a.to-intro[href='https://intro.test']"
+      assert_select "nav.links a.to-demo[href='https://demo.test']"
     ensure
       Rails.configuration.x.links = {}
     end

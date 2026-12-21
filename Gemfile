@@ -1,4 +1,5 @@
-source "https://rubygems.org"
+# A gem version must be a week old before Bundler takes it: hijacked releases are usually caught by then.
+source "https://rubygems.org", cooldown: 7
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.4", ">= 8.1.4.1"

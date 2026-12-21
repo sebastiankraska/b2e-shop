@@ -22,7 +22,7 @@
   <% end %>
 
   <% if product.images.attached? %>
-    <div popover id="gallery-zoom" class="lightbox" aria-label="<%= product.name %>, alle Bilder" data-gallery-target="zoom">
+    <div popover id="gallery-zoom" class="lightbox <%= product.category %>" aria-label="<%= product.name %>, alle Bilder" data-gallery-target="zoom">
       <div class="strip" data-gallery-target="strip">
         <% product.images.each_with_index do |image, index| %>
           <%= image_tag image.variant(:large), alt: "#{product.name}, Bild #{index + 1}" %>
