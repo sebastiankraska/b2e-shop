@@ -28,6 +28,9 @@
   --radius: 14px;
   --width: 72rem;
 }
+/* Light or dark by choice; without one, the system decides. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 /* Base */
 
@@ -108,7 +111,8 @@ trix-toolbar .trix-button { border-color: var(--line); background: var(--surface
 trix-toolbar .trix-button.trix-active { background: var(--tint); }
 trix-toolbar .trix-button-group--file-tools, trix-toolbar .trix-button-group-spacer { display: none; }
 trix-editor { min-height: 8rem; padding: .75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--page); }
-@media (prefers-color-scheme: dark) { trix-toolbar .trix-button--icon::before { filter: invert(1); } }
+:root[data-theme="dark"] trix-toolbar .trix-button--icon::before { filter: invert(1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) trix-toolbar .trix-button--icon::before { filter: invert(1); } }
 
 /* Header and footer */
 
@@ -346,6 +350,12 @@ pre { overflow-x: auto; padding: 1rem; border-radius: 10px; background: var(--ti
 .demo-bar button.switch:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
 .demo-bar .links a { color: inherit; }
+/* Light, dark or auto, like on the intro page: a pill with a half filled circle. */
+.demo-bar .theme { min-height: 0; padding: .15rem .8rem; font-size: inherit; color: inherit; background: none; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 999px; }
+@media (hover: hover) { .demo-bar .theme:hover { border-color: currentColor; } }
+.demo-bar .theme::before { content: ""; display: inline-block; width: .75em; height: .75em; margin-right: .4em; vertical-align: -.05em; border-radius: 50%; border: 1.5px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.demo-bar .theme[data-state="light"]::before { background: none; }
+.demo-bar .theme[data-state="dark"]::before { background: currentColor; }
 .demo-logins .links { margin-top: 1rem; }
 
 /* Order tests: one card per run, its steps with how long each took. */
@@ -421,6 +431,9 @@ button.stop { margin-top: .4rem; color: var(--alert-ink); background: var(--aler
   .demo-bar button.switch { min-height: 2rem; padding: 0 .8rem; }
   .demo-bar .links a { display: inline-block; padding: .45rem .2rem; }
   .demo-bar .wide { display: none; }
+  .demo-bar .theme { min-width: 2rem; min-height: 2rem; padding: 0; }
+  .demo-bar .theme span { display: none; }
+  .demo-bar .theme::before { margin: 0; width: .9em; height: .9em; }
   .demo-bar .links { flex-basis: 100%; justify-content: center; }
   .admin-sections a { font-size: .85rem; padding: .3rem .7rem; }
 }

@@ -1,4 +1,4 @@
-<%# Only in the demo: who you are, one tap to be the other role, and the way to the intro page, the KI demo and the code.
+<%# Only in the demo: who you are, one tap to be the other role, the way to the intro page, the KI demo and the code, and light or dark.
     On a phone the words in .wide drop out, so it all fits in two lines. %>
 <aside class="demo-bar">
   <% if authenticated? %>
@@ -12,4 +12,5 @@
     <p>Demo · Du bist nicht angemeldet</p>
   <% end %>
   <%= render "layouts/links" %>
+  <button type="button" class="theme" data-controller="theme" data-action="theme#switch" hidden><span data-theme-target="name">Auto</span></button>
 </aside>
