@@ -2,4 +2,6 @@
 # CVEs that are not relevant to the application can be enumerated on the ignore list below.
 
 ignore:
-  - CVE-THAT-DOES-NOT-APPLY
+  # rubyzip comes only with selenium-webdriver for the system tests; the shop never reads a zip with it.
+  # The fix, 3.9.0, is from 2026-12-21: update rubyzip once the gem cooldown of 7 days has passed, on 2026-12-28.
+  - GHSA-fmhr-2h97-2qjq

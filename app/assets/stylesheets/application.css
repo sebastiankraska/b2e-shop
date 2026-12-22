@@ -32,6 +32,8 @@
 /* Base */
 
 * { box-sizing: border-box; }
+/* Room for the scrollbar on every page, so short and long pages line up and nothing shifts between them. */
+html { scrollbar-gutter: stable; }
 /* Smooth scrolling only inside the gallery: on the page it would make Turbo glide back to the old position. */
 .gallery .stage, .lightbox .strip { scroll-behavior: smooth; }
 body {
