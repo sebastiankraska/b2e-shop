@@ -341,10 +341,15 @@ pre { overflow-x: auto; padding: 1rem; border-radius: 10px; background: var(--ti
   *, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; }
 }
 
+@property --edge-left { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --edge-right { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes bar-edges { 0% { --edge-left: 0px; --edge-right: 24px; } 8%, 92% { --edge-left: 24px; --edge-right: 24px; } 100% { --edge-left: 24px; --edge-right: 0px; } }
+
 /* Demo bar: only with demo logins. Who you are, and one tap to the other role. */
 
 .demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .25rem 1rem; padding: .35rem 1rem; font-size: .9rem; color: var(--action-ink); background: var(--action); }
 .demo-bar p { margin: 0; }
+.demo-bar .bar-scroll { display: contents; }
 /* Inline, not flex: its words are split in spans, and a flex gap would pull "Admin" and "istrator" apart. */
 .demo-bar button.switch { display: inline-block; min-height: 0; padding: .15rem .8rem; font-size: inherit; color: inherit; background: none; border-color: currentColor; border-radius: 999px; }
 .demo-bar button.switch:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
@@ -425,16 +430,26 @@ button.stop { margin-top: .4rem; color: var(--alert-ink); background: var(--aler
 
 @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-/* On a phone the demo bar fits in two lines, and the admin's sections wrap. */
+/* On a phone the demo bar takes two lines that scroll on their own, and the admin's sections wrap. */
 @media (max-width: 40rem) {
-  .demo-bar { gap: 0 .7rem; padding: .2rem .75rem; font-size: .85rem; line-height: 1.3; }
-  .demo-bar button.switch { min-height: 2rem; padding: 0 .8rem; }
-  .demo-bar .links a { display: inline-block; padding: .45rem .2rem; }
+  .demo-bar { justify-content: flex-start; gap: 0 .5rem; padding: .2rem .65rem; font-size: .875rem; line-height: 1.2; }
+  /* Two lines: who you are and the switch, then the links beside the theme switch. The edge fades where more is. */
+  .demo-bar .bar-scroll {
+    flex: 1; min-width: 0; min-height: 2.25rem; display: flex; align-items: center; gap: .6rem; overflow-x: auto; scrollbar-width: none; white-space: nowrap;
+    mask-image: linear-gradient(to right, transparent, black var(--edge-left), black calc(100% - var(--edge-right)), transparent);
+    animation: bar-edges linear; animation-timeline: scroll(self inline);
+  }
+  .demo-bar .bar-scroll:first-child { flex: 1 0 100%; }
+  .demo-bar .bar-scroll::-webkit-scrollbar { display: none; }
+  .demo-bar .bar-scroll > * { flex: none; }
+  .demo-bar .bar-scroll :focus-visible { outline-offset: -2px; }
+  .demo-bar button.switch { min-height: 2rem; padding: 0 .75rem; }
+  .demo-bar .links { flex-wrap: nowrap; gap: 0 .9rem; }
+  .demo-bar .links a { display: inline-flex; align-items: center; min-height: 2.25rem; font-weight: 600; text-decoration: none; }
   .demo-bar .wide { display: none; }
-  .demo-bar .theme { min-width: 2rem; min-height: 2rem; padding: 0; }
+  .demo-bar .theme { flex: none; width: 2rem; min-height: 2rem; padding: 0; }
   .demo-bar .theme span { display: none; }
   .demo-bar .theme::before { margin: 0; width: .9em; height: .9em; }
-  .demo-bar .links { flex-basis: 100%; justify-content: center; }
   .admin-sections a { font-size: .85rem; padding: .3rem .7rem; }
 }
 

@@ -1,16 +1,18 @@
 <%# Only in the demo: who you are, one tap to be the other role, the way to the intro page, the KI demo and the code, and light or dark.
-    On a phone the words in .wide drop out, so it all fits in two lines. %>
+    On a phone the words in .wide drop out, and it takes two lines; each scrolls sideways on its own if it must. %>
 <aside class="demo-bar">
-  <% if authenticated? %>
-    <p>Demo · <span class="wide">Du bist </span><strong><%= Current.user.name %></strong></p>
-    <% if admin? %>
-      <%= button_to demo_login_path, class: "switch" do %>Als <span class="wide">zufälliger </span>Mitarbeiter anmelden<% end %>
+  <div class="bar-scroll">
+    <% if authenticated? %>
+      <p>Demo · <span class="wide">Du bist </span><strong><%= Current.user.name %></strong></p>
+      <% if admin? %>
+        <%= button_to demo_login_path, class: "switch" do %>Als <span class="wide">zufälliger </span>Mitarbeiter anmelden<% end %>
+      <% else %>
+        <%= button_to demo_login_path(role: "admin"), class: "switch" do %>Als Admin<span class="wide">istrator</span> anmelden<% end %>
+      <% end %>
     <% else %>
-      <%= button_to demo_login_path(role: "admin"), class: "switch" do %>Als Admin<span class="wide">istrator</span> anmelden<% end %>
+      <p>Demo · Du bist nicht angemeldet</p>
     <% end %>
-  <% else %>
-    <p>Demo · Du bist nicht angemeldet</p>
-  <% end %>
-  <%= render "layouts/links" %>
+  </div>
+  <div class="bar-scroll"><%= render "layouts/links" %></div>
   <button type="button" class="theme" data-controller="theme" data-action="theme#switch" hidden><span data-theme-target="name">Auto</span></button>
 </aside>
