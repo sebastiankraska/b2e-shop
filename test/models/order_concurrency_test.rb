@@ -48,4 +48,27 @@ class OrderConcurrencyTest < ActiveSupport::TestCase
     assert_equal 7, results.count(:refused)
     assert_equal stock - 1, product.reload.inventory_count
   end
+
+  # Two people want the last two phones. SQLite lets one write at a time; PostgreSQL needs the lock.
+  test "the last devices are sold once" do
+    product = products(:phone)
+    buyers = [ users(:one), users(:two) ]
+    buyers.each { |buyer| buyer.cart_items.find_or_initialize_by(product:).update!(quantity: 2) }
+    start = Concurrent::CountDownLatch.new(1)
+
+    results = buyers.map do |buyer|
+      Thread.new do
+        ActiveRecord::Base.connection_pool.with_connection do
+          start.wait
+          User.find(buyer.id).check_out
+          :ordered
+        rescue ActiveRecord::RecordInvalid
+          :refused
+        end
+      end
+    end.tap { start.count_down }.map(&:value)
+
+    assert_equal [ :ordered, :refused ], results.sort
+    assert_equal 0, product.reload.inventory_count
+  end
 end
