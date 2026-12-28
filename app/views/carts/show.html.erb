@@ -24,7 +24,7 @@
     <p class="muted"><%= admin? ? "Als Administrator bestellst du zum Test. Die Bestellung zählt nicht zu den echten." : "Der Betrag wird mit deinem Gehalt verrechnet." %></p>
     <div class="checkout-actions">
       <%= link_to "Weiter shoppen", products_path, class: "button" %>
-      <%= button_to "Jetzt bestellen", checkout_path, class: "primary" %>
+      <%= button_to "Jetzt bestellen", checkout_path, class: "primary", data: { turbo_submits_with: "Wird bestellt …" } %>
     </div>
   </div>
 <% else %>

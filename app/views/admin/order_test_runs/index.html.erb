@@ -9,7 +9,7 @@
   Dein KI-Agent kann das auch, mit <code>run_order_test</code>.
 </p>
 
-<%= button_to "Bestelltest starten", admin_order_test_runs_path, class: "primary" %>
+<%= button_to "Bestelltest starten", admin_order_test_runs_path, class: "primary", data: { turbo_submits_with: "Bestelltest läuft …" } %>
 
 <% @runs.each do |run| %>
   <article class="test-run">
