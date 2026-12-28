@@ -12,3 +12,8 @@ ignore:
   # The fix, 8.2.0, is from 2026-12-22: update rdoc with bootsnap, on 2026-12-30.
   - GHSA-f2h7-gh53-jh39
   - GHSA-r7hm-9qmr-qfh4
+  # nokogiri: two are about JRuby only; the third is about parsing HTML5 from strangers, which the shop never does.
+  # The fix, 1.19.8, is from 2026-12-24: update nokogiri once the gem cooldown has passed, on 2026-12-31.
+  - GHSA-6hw9-9f4r-6qjx
+  - GHSA-m2m9-x8hc-cr69
+  - GHSA-gqcm-cgjr-rj43
