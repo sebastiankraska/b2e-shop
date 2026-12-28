@@ -3,7 +3,7 @@ class Orders::CancellationsController < ApplicationController
   def create
     order = Current.user.orders.find(params[:order_id])
 
-    if order.update(status: "cancelled")
+    if order.move_to("cancelled")
       redirect_to order, notice: "Bestellung #{order.id} ist storniert."
     else
       redirect_to order, alert: order.errors.full_messages.to_sentence

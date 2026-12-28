@@ -40,6 +40,26 @@ class UserTest < ActiveSupport::TestCase
     assert_equal 2, products(:phone).reload.inventory_count
   end
 
+  test "a cart checked out twice at the same moment is ordered once" do
+    # Each request has loaded the cart while it was still full
+    first, second = Array.new(2) { User.find(users(:one).id).tap { it.cart_items.load } }
+
+    first.check_out
+    assert_raises(ActiveRecord::RecordInvalid) { second.check_out }
+    assert_equal 1, products(:phone).reload.inventory_count
+  end
+
+  test "checking out looks at the stock again, not at what the request saw before" do
+    user = users(:one)
+    user.cart_items.includes(:product).load
+    products(:phone).update!(inventory_count: 0)
+
+    error = assert_raises(ActiveRecord::RecordInvalid) { user.check_out }
+
+    assert_equal "Fairphone 6: nur noch 0 auf Lager", error.record.errors.full_messages.to_sentence
+    assert_equal 0, products(:phone).reload.inventory_count
+  end
+
   test "an empty cart cannot be checked out" do
     error = assert_raises(ActiveRecord::RecordInvalid) { users(:two).check_out }
     assert_equal "Warenkorb ist leer", error.record.errors.full_messages.to_sentence

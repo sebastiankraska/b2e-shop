@@ -30,7 +30,7 @@ class OrderTestRun < ApplicationRecord
     step("Bestellen") { self.order = tester.check_out(test: true) }
     step("Warenkorb ist leer") { expect tester.cart_items.count, to_be: 0 }
     step("Bestand ist gesunken") { expect product.reload.inventory_count, to_be: stock - 1 }
-    step("Stornieren") { order.update!(status: "cancelled") }
+    step("Stornieren") { order.move_to("cancelled") or raise ActiveRecord::RecordInvalid, order }
     step("Bestand ist zurück") { expect product.reload.inventory_count, to_be: stock }
   end
 

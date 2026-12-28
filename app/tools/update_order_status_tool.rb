@@ -8,7 +8,7 @@ class UpdateOrderStatusTool < ApplicationTool
 
   def self.call(order_id:, status:)
     order = Order.find(order_id)
-    order.update!(status:)
+    order.move_to(status) or raise ActiveRecord::RecordInvalid, order
 
     restocked = " Der Bestand ist zurückgebucht." if order.cancelled?
     reply "Bestellung #{order.id} ist jetzt: #{status_name order.status}.#{restocked}", { order: order_data(order) }

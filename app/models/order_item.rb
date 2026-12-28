@@ -10,6 +10,6 @@ class OrderItem < ApplicationRecord
   # Puts the items back on the shelf. Saving the product, rather than incrementing the column,
   # runs its callbacks, so whoever waits for it hears when it is back in stock.
   def restock
-    product.update!(inventory_count: product.inventory_count + quantity)
+    product.with_lock { product.update!(inventory_count: product.inventory_count + quantity) }
   end
 end

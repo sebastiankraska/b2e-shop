@@ -18,6 +18,10 @@ class Order < ApplicationRecord
   def total = items.sum(&:subtotal)
   def cancellable? = received?
 
+  # Changes the status on the order as it is now, not as this request loaded it. Of two
+  # cancellations at the same moment, the second waits and then finds it cancelled.
+  def move_to(status) = with_lock { update(status:) }
+
   private
     def items_in_stock
       items.reject(&:in_stock?).each do |item|
@@ -32,7 +36,8 @@ class Order < ApplicationRecord
       end
     end
 
+    # Always in the same order, so that two cancellations never wait for each other.
     def restock
-      items.each(&:restock)
+      items.sort_by(&:product_id).each(&:restock)
     end
 end

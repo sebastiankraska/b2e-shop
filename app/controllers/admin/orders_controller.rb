@@ -29,7 +29,7 @@ class Admin::OrdersController < ApplicationController
   def update
     order = Order.find(params[:id])
 
-    if order.update(params.expect(order: [ :status ]))
+    if order.move_to(params.expect(order: [ :status ])[:status])
       redirect_back_or_to admin_orders_path, notice: notice_for(order)
     else
       redirect_back_or_to admin_orders_path, alert: order.errors.full_messages.to_sentence
